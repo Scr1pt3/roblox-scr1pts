@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Scripts</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a12;
+    --surface: #12121e;
+    --border: #1e1e32;
+    --accent1: #7c3aed;
+    --accent2: #06b6d4;
+    --text: #e2e8f0;
+    --muted: #64748b;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.05em;
+  }
+
+  header p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent1);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  }
+
+  .game-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 16px;
+    background: rgba(124,58,237,0.15);
+  }
+
+  .card h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 16px;
+    letter-spacing: 0.03em;
+  }
+
+  .code-block {
+    background: #080810;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.72rem;
+    color: #a5f3fc;
+    word-break: break-all;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .copy-btn {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, var(--accent1), #5b21b6);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    letter-spacing: 0.02em;
+  }
+
+  .copy-btn:hover { opacity: 0.9; }
+  .copy-btn:active { transform: scale(0.97); }
+  .copy-btn.copied {
+    background: linear-gradient(135deg, #059669, #047857);
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 56px;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ROBLOX SCRIPTS</h1>
+  <p>Копируй скрипт и вставляй в executor</p>
+</header>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="game-icon">🔪</div>
+    <h2>Murder Mystery 2</h2>
+    <div class="code-block">loadstring(game:HttpGet("https://raw.githubusercontent.com/Scr1pt3/Mm2Lua/refs/heads/main/Script"))()</div>
+    <button class="copy-btn" onclick="copyScript(this, `loadstring(game:HttpGet(\"https://raw.githubusercontent.com/Scr1pt3/Mm2Lua/refs/heads/main/Script\"))()`)">
+      📋 Копировать скрипт
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="game-icon">🌱</div>
+    <h2>Grow a Garden 2</h2>
+    <div class="code-block">loadstring(game:HttpGet("https://raw.githubusercontent.com/Scr1pt3/Gag2/refs/heads/main/Gag2"))()</div>
+    <button class="copy-btn" onclick="copyScript(this, `loadstring(game:HttpGet(\"https://raw.githubusercontent.com/Scr1pt3/Gag2/refs/heads/main/Gag2\"))()`)">
+      📋 Копировать скрипт
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="game-icon">🐾</div>
+    <h2>Adopt Me</h2>
+    <div class="code-block">loadstring(game:HttpGet("https://raw.githubusercontent.com/Scr1pt3/Adoptme/refs/heads/main/script"))()</div>
+    <button class="copy-btn" onclick="copyScript(this, `loadstring(game:HttpGet(\"https://raw.githubusercontent.com/Scr1pt3/Adoptme/refs/heads/main/script\"))()`)">
+      📋 Копировать скрипт
+    </button>
+  </div>
+
+</div>
+
+<footer>
+  <p>Используй только с проверенным executor'ом</p>
+</footer>
+
+<script>
+  function copyScript(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✅ Скопировано!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 Копировать скрипт';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
